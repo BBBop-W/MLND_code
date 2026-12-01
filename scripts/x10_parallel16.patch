@@ -1,0 +1,27 @@
+--- a/suite.json
++++ b/suite.json
+@@ -11,7 +11,7 @@
+   },
+   "resources": {
+     "max_threads": 8,
+-    "reservation_budget_gib": 24,
++    "reservation_budget_gib": 48,
+     "system_available_floor_gib": 8,
+     "sample_seconds": 1,
+     "admission_timeout_seconds": 900
+--- a/runner/server_suite.py
++++ b/runner/server_suite.py
+@@ -267,11 +267,11 @@
+     ]:
+         number(resources[key], key, strict=True)
+     if (
+-        resources["reservation_budget_gib"] > 24
++        resources["reservation_budget_gib"] > 48
+         or resources["system_available_floor_gib"] < 8
+     ):
+         raise ValueError(
+-            "Use a reservation budget <=24 GiB and available-memory floor >=8 GiB"
++            "Use a reservation budget <=48 GiB and available-memory floor >=8 GiB"
+         )
+     resources.update(
+         reservation_budget_bytes=int(resources["reservation_budget_gib"] * GIB),
